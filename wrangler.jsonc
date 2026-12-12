@@ -2,6 +2,9 @@
   "name": "miamitroop143",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
+  "send_email": [
+    { "name": "CONTACT_EMAIL", "destination_address": "miamitroop143@gmail.com" }
+  ],
   "assets": {
     "directory": "./site",
     "binding": "ASSETS",
