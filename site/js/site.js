@@ -3,6 +3,15 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+  // Flapping eagle on the home page: flaps when the page opens, and again on tap/click
+  const eagle = $(".eagle-fly");
+  if (eagle && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const flap = () => { eagle.classList.remove("flap"); void eagle.offsetWidth; eagle.classList.add("flap"); };
+    flap();
+    eagle.addEventListener("click", flap);
+    eagle.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flap(); } });
+  }
+
   // Mobile menu
   const toggle = $(".nav-toggle"), nav = $(".main-nav");
   if (toggle && nav) {
