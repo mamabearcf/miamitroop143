@@ -96,8 +96,7 @@ def page(path, title, body, desc="Miami Troop 143: Scouts BSA troop meeting Wedn
         f.write(doc)
     print("wrote", os.path.relpath(fn, ROOT))
 
-BOY = "https://beascout.scouting.org/list/?zip=33156&program%5B%5D=scoutsBSA&unitID=371842"
-GIRL = "https://beascout.scouting.org/list/?zip=33156&program%5B%5D=scoutsBSA&unitID=371834"
+FAMILY = "https://beascout.scouting.org/units/8197648c-1f1d-46cd-bb14-e5aade5ff9d5"
 
 # ---------------------------------------------------------------- HOME
 page("/", "TROOP HOME", ribbon=True, body=f'''
@@ -114,7 +113,7 @@ page("/", "TROOP HOME", ribbon=True, body=f'''
       <p>It's easy!</p>
       <p>✉ <a href="mailto:miamitroop143@gmail.com">miamitroop143@gmail.com</a></p>
       <p>✆ <a href="tel:+13057905067">305.790.5067</a></p>
-      <p style="margin-top:1rem"><a class="btn" href="{BOY}" target="_blank" rel="noopener">Combined Troop</a></p>
+      <p style="margin-top:1rem"><a class="btn" href="{FAMILY}" target="_blank" rel="noopener">Family Troop</a></p>
     </div>
     <div class="card meet-card reveal">
       <p><strong>Troop meets Wednesdays</strong><strong>from 7 to 8:30 pm</strong></p>
@@ -166,18 +165,12 @@ page("/", "TROOP HOME", ribbon=True, body=f'''
 
 <section class="section white" style="padding:1.6rem 0 .6rem"><h2 class="street-title" style="margin:0">Quick Links</h2></section>
 <section class="section sky">
-  <div class="wrap grid-3">
+  <div class="wrap grid-2" style="max-width:820px">
     <div class="card reveal">
       <img class="icon" src="/img/welcome_icon.webp" alt="" width="90" height="90">
       <h3>Join The Fun!</h3>
       <p>It's easy!<br>✉ <a href="mailto:miamitroop143@gmail.com">miamitroop143@gmail.com</a><br>✆ <a href="tel:+13057905067">305.790.5067</a></p>
-      <div class="btn-row"><a class="btn" href="{GIRL}" target="_blank" rel="noopener">Girl Troop</a><a class="btn" href="{BOY}" target="_blank" rel="noopener">Boy Troop</a></div>
-    </div>
-    <div class="card reveal">
-      <img class="icon" src="/img/goodturns_icon.webp" alt="" width="90" height="90">
-      <h3>Record Your Good Turns</h3>
-      <p><strong>Patrol Competition!</strong><br>Which Patrol will have done the most Good Turns by the end of each month?</p>
-      <a class="btn" href="https://padlet.com/miamitroop143/doing-a-good-turn-2deue7cx61ze1dz9" target="_blank" rel="noopener">Good Turns</a>
+      <a class="btn" href="{FAMILY}" target="_blank" rel="noopener">Family Troop</a>
     </div>
     <div class="card reveal">
       <img class="icon" src="/img/scoutbook_icon.webp" alt="" width="90" height="90">
