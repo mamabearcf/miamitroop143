@@ -5,7 +5,6 @@ Every page shares one header, nav and footer, defined once here."""
 import os, html
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
-WEB3FORMS_KEY = os.environ.get("WEB3FORMS_KEY", "PASTE-WEB3FORMS-ACCESS-KEY")
 
 NAV = [
     ("TROOP HOME", "/", []),
@@ -378,14 +377,12 @@ page("/contact", "CONTACT", desc="Contact Miami Troop and Pack 143.", body=f'''
       <address>Plymouth Congregational Church, McNaughton Hall<br>3400 Devon Rd, Miami, FL 33133</address>
     </div>
     <form id="contact-form" novalidate>
-      <input type="hidden" name="access_key" value="{WEB3FORMS_KEY}">
-      <input type="hidden" name="subject" value="New message from miamitroop143.com">
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="row">
         <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" required autocomplete="name"></div>
         <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" required autocomplete="email"></div>
       </div>
-      <div class="field"><label for="cf-subject">Subject</label><input id="cf-subject" name="message_subject" required></div>
+      <div class="field"><label for="cf-subject">Subject</label><input id="cf-subject" name="subject" required></div>
       <div class="field"><label for="cf-msg">Message</label><textarea id="cf-msg" name="message" required></textarea></div>
       <button class="btn dark" type="submit">Submit</button>
       <div class="form-msg" aria-live="polite" hidden></div>

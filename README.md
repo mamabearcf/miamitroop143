@@ -15,8 +15,10 @@ The troop website at **miamitroop143.com**, hosted on Cloudflare Workers (same s
 so every push to `main` redeploys automatically (deploy command: `npx wrangler deploy`).
 
 ## Contact form
-Messages go to miamitroop143@gmail.com through Web3Forms (free).
-The access key lives in `src/build.py` (`WEB3FORMS_KEY`). It is safe to publish.
+`/api/contact` (in `worker/index.js`) emails messages to miamitroop143@gmail.com
+using Cloudflare Email Routing, free and inside the troop's own Cloudflare account.
+It needs Email Routing turned on for miamitroop143.com, miamitroop143@gmail.com
+verified as a destination, and the `send_email` binding in `wrangler.jsonc`.
 
 ## Fonts
 - Urban Sketart (headings): free for non-commercial use, by PutraCetol Studio.

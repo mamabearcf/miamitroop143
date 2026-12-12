@@ -79,7 +79,7 @@
   const print = $("[data-print]");
   print && print.addEventListener("click", () => window.print());
 
-  // Contact form → troop Gmail via Web3Forms
+  // Contact form → troop Gmail via the site's own /api/contact
   const form = $("#contact-form");
   if (form) {
     form.addEventListener("submit", async (ev) => {
@@ -90,14 +90,14 @@
       btn.disabled = true; btn.textContent = "Sending…";
       try {
         const data = Object.fromEntries(new FormData(form));
-        data.from_name = "miamitroop143.com contact form";
-        const res = await fetch("https://api.web3forms.com/submit", {
+        data.botcheck = form.botcheck && form.botcheck.checked;
+        const res = await fetch("/api/contact", {
           method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(data),
         });
-        const out = await res.json();
-        if (!out.success) throw new Error(out.message || "send failed");
+        const out = await res.json().catch(() => ({}));
+        if (!out.ok) throw new Error(out.error || "send failed");
         msg.hidden = false; msg.className = "form-msg ok";
         msg.textContent = "Thanks for submitting! We'll get back to you soon.";
         form.reset();
