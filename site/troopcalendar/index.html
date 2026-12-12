@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TROOP CALENDAR | Troop and Pack 143</title>
+<meta name="description" content="Upcoming Miami Troop 143 meetings, campouts and events.">
+<meta property="og:title" content="TROOP CALENDAR | Miami Troop 143">
+<meta property="og:description" content="Upcoming Miami Troop 143 meetings, campouts and events.">
+<meta property="og:image" content="https://miamitroop143.com/img/share1.webp">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#161515">
+<link rel="icon" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/fonts/urban-sketart.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Miami Troop 143 home">
+      <span class="miami">MIAMI</span>
+      <span class="troop">TROOP <b>143</b></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">MENU</button>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="/">TROOP HOME</a></li>
+        <li><a href="/troopcalendar" aria-current="page">TROOP CALENDAR</a></li>
+        <li><a href="/resources">RESOURCES</a><ul class="sub"><li><a href="/campinglists">Camping Lists</a></li><li><a href="/class-b-order">Class B Order</a></li></ul></li>
+        <li><a href="/swag">SWAG</a></li>
+        <li><a href="/about-us">ABOUT US</a><ul class="sub"><li><a href="/contact">Contact</a></li><li><a href="/projects">Our Eagle Scouts</a></li><li><a href="/donate">Donate</a></li></ul></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="wrap page-head"><h1 class="tag-title">Troop Calendar</h1></div>
+<section class="wrap" style="padding-bottom:3rem">
+  <div class="cal" id="troop-calendar">
+    <div class="cal-bar">
+      <div class="seg"><button type="button" data-today>Today</button><button type="button" data-prev aria-label="Previous month">‹ Back</button><button type="button" data-next aria-label="Next month">Next ›</button></div>
+      <h2 class="cal-title" aria-live="polite">Calendar</h2>
+      <div class="seg"><button type="button" data-view="month" aria-pressed="true">Month</button><button type="button" data-view="agenda" aria-pressed="false">Agenda</button></div>
+    </div>
+    <div class="cal-body"><div class="cal-status">Loading the troop calendar…</div></div>
+  </div>
+  <div class="subscribe">
+    <a class="btn dark" href="https://calendar.google.com/calendar/u/0?cid=bWlhbWl0cm9vcDE0M0BnbWFpbC5jb20" target="_blank" rel="noopener">＋ Add to my Google Calendar</a>
+    <a class="btn" href="webcal://calendar.google.com/calendar/ical/miamitroop143%40gmail.com/public/basic.ics">＋ Add to iPhone / Outlook</a>
+  </div>
+</section>
+<div class="cal-pop" id="cal-pop" hidden role="dialog" aria-modal="true" aria-labelledby="cal-pop-title">
+  <div class="box"><h3 id="cal-pop-title"></h3><p class="meta"></p><div class="desc"></div><button class="btn" type="button" data-close>Close</button></div>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div><span class="label">Call us:</span><a href="tel:+13057905067">305.790.5067</a></div>
+    <div><span class="label">We meet at:</span>Plymouth Congregational Church, Davis Hall<br>3400 Devon Rd, Miami, FL 33133</div>
+    <div>© 2023–<span data-year>2026</span> by Miami Troop and Pack 143.<br><a href="mailto:miamitroop143@gmail.com">miamitroop143@gmail.com</a></div>
+    <div class="social">
+      <a href="https://www.instagram.com/miamitroop143/" target="_blank" rel="noopener" aria-label="Instagram"><img src="/img/instagram.webp" alt="Instagram" width="46" height="46"></a>
+      <a href="https://www.facebook.com/groups/169301052173564/" target="_blank" rel="noopener" aria-label="Facebook group"><img src="/img/facebook.webp" alt="Facebook" width="46" height="46"></a>
+    </div>
+  </div>
+</footer>
+<button class="to-top" aria-label="Back to top">▲</button>
+<script>document.querySelectorAll("[data-year]").forEach(e=>e.textContent=new Date().getFullYear())</script>
+<script src="/js/site.js" defer></script>
+<script src="/js/ical.min.js" defer></script>
+<script src="/js/calendar.js" defer></script>
+</body>
+</html>

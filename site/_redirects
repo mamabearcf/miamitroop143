@@ -1,0 +1,6 @@
+# Old Wix addresses → new pages
+/category/all-products  /swag  301
+/category/*             /swag  301
+/product-page/*         /swag  301
+/shop                   /swag  301
+/home                   /      301
