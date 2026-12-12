@@ -73,7 +73,7 @@ def page(path, title, body, desc="Miami Troop 143: Scouts BSA troop meeting Wedn
 <footer class="site-footer">
   <div class="wrap foot">
     <div><span class="label">Call us:</span><a href="tel:+13057905067">305.790.5067</a></div>
-    <div><span class="label">We meet at:</span>Plymouth Congregational Church, Davis Hall<br>3400 Devon Rd, Miami, FL 33133</div>
+    <div><span class="label">We meet at:</span>Plymouth Congregational Church, McNaughton Hall<br>3400 Devon Rd, Miami, FL 33133</div>
     <div>© 2023–<span data-year>2026</span> by Miami Troop and Pack 143.<br><a href="mailto:miamitroop143@gmail.com">miamitroop143@gmail.com</a></div>
     <div class="social">
       <a href="https://www.instagram.com/miamitroop143/" target="_blank" rel="noopener" aria-label="Instagram"><img src="/img/instagram.webp" alt="Instagram" width="46" height="46"></a>
@@ -120,7 +120,7 @@ page("/", "TROOP HOME", ribbon=True, body=f'''
     <div class="card meet-card reveal">
       <p><strong>Troop meets Wednesdays</strong><strong>from 7 to 8:30 pm</strong></p>
       <p>(Always Check the Chat for Any Changes)</p>
-      <p style="margin-top:1rem"><strong>Plymouth Congregational Church</strong><strong>Davis Hall</strong><strong>3400 Devon Rd</strong><strong>Miami, FL 33133</strong></p>
+      <p style="margin-top:1rem"><strong>Plymouth Congregational Church</strong><strong>McNaughton Hall</strong><strong>3400 Devon Rd</strong><strong>Miami, FL 33133</strong></p>
       <p style="margin-top:1rem"><a class="btn dark" href="https://www.google.com/maps/search/?api=1&query=Plymouth+Congregational+Church+3400+Devon+Rd+Miami+FL+33133" target="_blank" rel="noopener">Get Directions</a></p>
     </div>
   </div>
@@ -375,7 +375,7 @@ page("/contact", "CONTACT", desc="Contact Miami Troop and Pack 143.", body=f'''
       <span class="chip">Info:</span>
       <address>Tel: <a href="tel:+13057905067">305.790.5067</a><br><a href="mailto:miamitroop143@gmail.com">miamitroop143@gmail.com</a><br><a href="mailto:miamipack143@gmail.com">miamipack143@gmail.com</a></address>
       <span class="chip">Find us:</span>
-      <address>Plymouth Congregational Church, Davis Hall<br>3400 Devon Rd, Miami, FL 33133</address>
+      <address>Plymouth Congregational Church, McNaughton Hall<br>3400 Devon Rd, Miami, FL 33133</address>
     </div>
     <form id="contact-form" novalidate>
       <input type="hidden" name="access_key" value="{WEB3FORMS_KEY}">
