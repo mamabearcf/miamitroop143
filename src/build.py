@@ -37,7 +37,7 @@ def page(path, title, body, desc="Miami Troop 143: Scouts BSA troop meeting Wedn
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)} | Troop and Pack 143</title>
+<title>{html.escape(title)} | Miami Troop 143</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta property="og:title" content="{html.escape(title)} | Miami Troop 143">
 <meta property="og:description" content="{html.escape(desc)}">
@@ -73,7 +73,7 @@ def page(path, title, body, desc="Miami Troop 143: Scouts BSA troop meeting Wedn
   <div class="wrap foot">
     <div><span class="label">Call us:</span><a href="tel:+13057905067">305.790.5067</a></div>
     <div><span class="label">We meet at:</span>Plymouth Congregational Church, McNaughton Hall<br>3400 Devon Rd, Miami, FL 33133</div>
-    <div>© 2023–<span data-year>2026</span> by Miami Troop and Pack 143.<br><a href="mailto:miamitroop143@gmail.com">miamitroop143@gmail.com</a></div>
+    <div>© 2023–<span data-year>2026</span> by Miami Troop 143.<br><a href="mailto:miamitroop143@gmail.com">miamitroop143@gmail.com</a></div>
     <div class="social">
       <a href="https://www.instagram.com/miamitroop143/" target="_blank" rel="noopener" aria-label="Instagram"><img src="/img/instagram.webp" alt="Instagram" width="46" height="46"></a>
       <a href="https://www.facebook.com/groups/169301052173564/" target="_blank" rel="noopener" aria-label="Facebook group"><img src="/img/facebook.webp" alt="Facebook" width="46" height="46"></a>
@@ -334,7 +334,7 @@ page("/swag", "SWAG", desc="Troop 143 shirts, hoodies and gear.", body=f'''
 ''')
 
 # ---------------------------------------------------------------- ABOUT
-page("/about-us", "ABOUT US", desc="Meeting times, location and membership costs for Miami Troop and Pack 143.", body='''
+page("/about-us", "ABOUT US", desc="Meeting times, location and membership costs for Miami Troop 143.", body='''
 <div class="wrap page-head"><h1 class="tag-title">About Us</h1></div>
 <section class="wrap" style="padding-bottom:3rem">
   <div class="about-grid reveal">
@@ -342,8 +342,7 @@ page("/about-us", "ABOUT US", desc="Meeting times, location and membership costs
       src="https://maps.google.com/maps?q=Plymouth%20Congregational%20Church%2C%203400%20Devon%20Rd%2C%20Miami%2C%20FL%2033133&z=15&output=embed"></iframe>
     <div class="center">
       <h2>Meetings:</h2>
-      <p><strong>Troop</strong> meets Wednesdays from 7 to 8:30 pm<br><span class="muted">(Always Check the Chat for Any Changes)</span></p>
-      <p><strong>Pack</strong> meets Wednesdays from 6 to 7 pm<br><span class="muted">(Always Check the Chat for Any Changes)</span></p>
+      <p><strong>Troop 143</strong> meets Wednesdays from 7 to 8:30 pm<br><span class="muted">(Always Check the Chat for Any Changes)</span></p>
       <p>Plymouth Congregational Church<br>McNaughton Hall<br>3400 Devon Rd<br>Miami, FL 33133</p>
     </div>
   </div>
@@ -366,13 +365,13 @@ page("/about-us", "ABOUT US", desc="Meeting times, location and membership costs
 ''')
 
 # ---------------------------------------------------------------- CONTACT
-page("/contact", "CONTACT", desc="Contact Miami Troop and Pack 143.", body=f'''
+page("/contact", "CONTACT", desc="Contact Miami Troop 143.", body=f'''
 <div class="wrap page-head"><h1 class="tag-title">Contact Us</h1></div>
 <section class="wrap" style="padding-bottom:3rem">
   <div class="panel contact reveal">
     <div>
       <span class="chip">Info:</span>
-      <address>Tel: <a href="tel:+13057905067">305.790.5067</a><br><a href="mailto:miamitroop143@gmail.com">miamitroop143@gmail.com</a><br><a href="mailto:miamipack143@gmail.com">miamipack143@gmail.com</a></address>
+      <address>Tel: <a href="tel:+13057905067">305.790.5067</a><br><a href="mailto:miamitroop143@gmail.com">miamitroop143@gmail.com</a></address>
       <span class="chip">Find us:</span>
       <address>Plymouth Congregational Church, McNaughton Hall<br>3400 Devon Rd, Miami, FL 33133</address>
     </div>
