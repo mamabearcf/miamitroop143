@@ -2,7 +2,7 @@
 """Builds the Miami Troop 143 site into ../site from the page bodies below.
 Run:  python3 src/build.py
 Every page shares one header, nav and footer, defined once here."""
-import os, html
+import os, html, json
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 
@@ -315,19 +315,64 @@ page("/class-b-order", "CLASS B ORDER", desc="Order a Troop 143 Class B shirt.",
 </section>
 ''')
 
-# ---------------------------------------------------------------- SWAG (placeholder)
-items = [("👕", "Unisex T-Shirt"), ("🧥", "Unisex Hoodie"), ("🩵", "Light Blue Hoodie"), ("👔", "Long Sleeve Shirt"),
+# ---------------------------------------------------------------- SWAG
+# Class B shirt: one Fourthwall product per chest design. To add a patrol, create the
+# product in Fourthwall and add a line here (label, product link, front and back pictures).
+SHOP = "https://miami-troop-143-shop.fourthwall.com/products/"
+IMG = "https://cdn.fourthwall.com/customizations/sh_b61c2e0c-c379-4df3-bfa4-7ec9841f33a2/"
+class_b = [
+    ("Cat Herders", "troop-143-class-b-cat-herders-patrol-2",
+     "69fa0770-976f-477e-9cdc-7583de33809a.webp", "f90ce460-b451-48bc-846e-7f52957b1354.webp"),
+    ("Chairiffs", "troop-143-class-b-chairiffs-patrol",
+     "c4e96496-bd39-43bc-a53f-1b6f4c85dbdb.webp", "8a4231ee-9dd6-4781-b082-1312fed0fe45.webp"),
+    ("Exploding Dogs", "troop-143-class-b-exploding-dogs-patrol-2",
+     "c3fa1bc2-0371-471e-ad23-4ab25bf6c847.webp", "06e8e6d5-dc89-4d90-856e-cf947e8bb9e8.webp"),
+    ("Peacocks", "troop-143-class-b-peacocks-patrol",
+     "b01c1a30-237b-46d0-9a40-0ce3680783f2.webp", "f1626893-5d0a-4869-81c2-ca80278c46a9.webp"),
+    ("Troop Eagle (no patrol)", "troop-143-class-b-troop-eagle",
+     "a60e98e4-501b-48fa-ad7f-e23426d1f79f.webp", "32cfbb4f-8f02-48fd-ae77-0efeb544c354.webp"),
+]
+cb_options = "".join(f"<option>{label}</option>" for label, *_ in class_b)
+cb_data = json.dumps([{"url": SHOP + slug, "front": IMG + front, "back": IMG + back} for _, slug, front, back in class_b])
+items = [("🧥", "Unisex Hoodie"), ("🩵", "Light Blue Hoodie"), ("👔", "Long Sleeve Shirt"),
          ("🧢", "Troop 143 Beanie"), ("🧦", "Socks"), ("🎒", "Backpack"), ("👜", "Drawstring Bag")]
 swag = "".join(f'<div class="swag-item reveal"><span class="soon">SOON</span><div class="emoji" aria-hidden="true">{e}</div><h3>{n}</h3></div>' for e, n in items)
-page("/swag", "SWAG", desc="Troop 143 shirts, hoodies and gear.", body=f'''
+_, cb_slug, cb_front, cb_back = class_b[0]
+page("/swag", "SWAG", desc="Order the Troop 143 Class B shirt with your patrol symbol, plus troop gear.", body=f'''
 <div class="wrap page-head"><h1 class="tag-title">Troop 143 Swag</h1></div>
 <section class="wrap" style="padding-bottom:3rem">
   <div class="swag-note reveal">
-    <h2>New Shop Coming Soon!</h2>
-    <p style="margin:0">We're switching to a new shirt and gear maker with better quality. Ordering reopens here shortly.<br>Need something now? Email <a href="mailto:miamitroop143@gmail.com" style="color:#fff">miamitroop143@gmail.com</a>.</p>
+    <h2>Class B Shirts Are Here!</h2>
+    <p style="margin:0">Order any time. Each shirt is printed when you order it and shipped to your home.</p>
   </div>
+  <div class="classb reveal" id="class-b">
+    <div class="classb-pics">
+      <img id="cb-front" src="{IMG + cb_front}" alt="Front of the Troop 143 Class B shirt" width="768" height="1024">
+      <img id="cb-back" src="{IMG + cb_back}" alt="Back of the Troop 143 Class B shirt: World Tour to Eagle" width="768" height="1024">
+    </div>
+    <div class="classb-info">
+      <h3>Troop 143 Class B Shirt</h3>
+      <p class="classb-price">$25 <span>(2XL $27 &middot; 3XL $29 &middot; 4XL $31)</span></p>
+      <ul>
+        <li><b>Back:</b> World Tour to Eagle</li>
+        <li><b>Chest:</b> your scout&rsquo;s patrol symbol, or the Troop 143 eagle</li>
+        <li>Ocean blue, unisex sizes XS&ndash;4XL</li>
+        <li>DTF printed, so it won&rsquo;t crack or fade in the wash</li>
+      </ul>
+      <label for="cb-patrol">Choose your patrol</label>
+      <select id="cb-patrol">{cb_options}</select>
+      <a id="cb-buy" class="btn" href="{SHOP + cb_slug}" target="_blank" rel="noopener">Pick size &amp; order &rarr;</a>
+      <p class="classb-small">Opens our Fourthwall shop, where you choose the size and check out. Every purchase supports Troop 143.</p>
+    </div>
+  </div>
+  <h2 class="swag-more">More Troop Gear Coming Soon</h2>
   <div class="swag-grid">{swag}</div>
 </section>
+<script>
+(function(){{var P={cb_data};var s=document.getElementById("cb-patrol"),b=document.getElementById("cb-buy"),f=document.getElementById("cb-front"),k=document.getElementById("cb-back");
+s.addEventListener("change",function(){{var p=P[s.selectedIndex];b.href=p.url;f.src=p.front;k.src=p.back;}});
+P.forEach(function(p){{new Image().src=p.front;}});}})();
+</script>
 ''')
 
 # ---------------------------------------------------------------- ABOUT
