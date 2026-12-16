@@ -9,7 +9,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 NAV = [
     ("TROOP HOME", "/", []),
     ("TROOP CALENDAR", "/troopcalendar", []),
-    ("RESOURCES", "/resources", [("Camping Lists", "/campinglists"), ("Class B Order", "/class-b-order")]),
+    ("RESOURCES", "/resources", [("Camping Lists", "/campinglists"), ("Class B Shirts", "/swag")]),
     ("SWAG", "/swag", []),
     ("ABOUT US", "/about-us", [("Contact", "/contact"), ("Our Eagle Scouts", "/projects"), ("Donate", "/donate")]),
 ]
@@ -304,16 +304,7 @@ page("/campinglists", "Camping Lists", desc="Troop and personal gear checklists 
 </section>
 ''')
 
-# ---------------------------------------------------------------- CLASS B ORDER
-page("/class-b-order", "CLASS B ORDER", desc="Order a Troop 143 Class B shirt.", body='''
-<div class="wrap page-head"><h1 class="tag-title">Class B Order</h1></div>
-<section class="wrap" style="padding-bottom:3rem">
-  <div class="embed">
-    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSejUHBJHZueGcDJPMNa_CuqZURpgNfNO3Ma-qeAdhqgjciCHQ/viewform?embedded=true" title="Class B order form" loading="lazy">Loading…</iframe>
-  </div>
-  <p style="text-align:center"><a href="https://docs.google.com/forms/d/e/1FAIpQLSejUHBJHZueGcDJPMNa_CuqZURpgNfNO3Ma-qeAdhqgjciCHQ/viewform" target="_blank" rel="noopener">Open the order form in a new tab</a></p>
-</section>
-''')
+# Class B shirts are ordered on /swag; /class-b-order redirects there (site/_redirects).
 
 # ---------------------------------------------------------------- SWAG
 # Class B shirt: one Fourthwall product per chest design. To add a patrol, create the

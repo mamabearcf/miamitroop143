@@ -4,3 +4,6 @@
 /product-page/*         /swag  301
 /shop                   /swag  301
 /home                   /      301
+# Old Class B order form → Class B shirts on the swag page
+/class-b-order   /swag  301
+/class-b-order/  /swag  301
