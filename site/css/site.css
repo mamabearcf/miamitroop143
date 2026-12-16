@@ -342,5 +342,11 @@ form .field { margin-bottom: 1rem; }
 .classb-info label { display: block; font: 700 1rem var(--body); margin-bottom: .4rem; }
 .classb-info select { width: 100%; font: 1.05rem var(--body); padding: .6rem .7rem; border: 2px solid var(--teal); border-radius: 3px; margin-bottom: 1rem; background: #fff; }
 .classb-small { font-size: .85rem; color: var(--ink-2); margin: .8rem 0 0; }
-.swag-more { font: 1.5rem var(--slab); text-align: center; margin: 0 0 1.2rem; }
+.swag-more { font: 1.5rem var(--slab); text-align: center; margin: 0 0 .3rem; }
+.swag-sub { text-align: center; margin: 0 0 1.2rem; font-size: .95rem; }
+a.swag-item.gear { display: block; padding: 0 0 1rem; color: inherit; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+a.swag-item.gear:hover, a.swag-item.gear:focus-visible { transform: translateY(-3px); }
+.swag-item.gear img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; margin-bottom: .6rem; }
+.swag-item.gear h3 { padding: 0 .6rem; }
+.gear-price { margin: 0; font-weight: 700; color: var(--teal); }
 @media (max-width: 760px) { .classb { grid-template-columns: 1fr; padding: 1.1rem; } }

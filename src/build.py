@@ -325,11 +325,24 @@ class_b = [
 ]
 cb_options = "".join(f"<option>{label}</option>" for label, *_ in class_b)
 cb_data = json.dumps([{"url": SHOP + slug, "front": IMG + front, "back": IMG + back} for _, slug, front, back in class_b])
-items = [("🧥", "Unisex Hoodie"), ("🩵", "Light Blue Hoodie"), ("👔", "Long Sleeve Shirt"),
-         ("🧢", "Troop 143 Beanie"), ("🧦", "Socks"), ("🎒", "Backpack"), ("👜", "Drawstring Bag")]
-swag = "".join(f'<div class="swag-item reveal"><span class="soon">SOON</span><div class="emoji" aria-hidden="true">{e}</div><h3>{n}</h3></div>' for e, n in items)
+# Other troop gear (all with the troop eagle): (name, starting price, product link, picture).
+gear = [
+    ('Embroidered Hoodie', "$40", "troop-143-embroidered-hoodie", "dbfa10e2-a4c5-4419-8925-9a58b4265efa.webp"),
+    ('World Tour to Eagle Hoodie', "$45", "troop-143-world-tour-to-eagle-hoodie", "e108385b-e31a-446a-b4bf-f80f369aed91.webp"),
+    ('World Tour Long Sleeve Tee', "$29", "troop-143-world-tour-to-eagle-long-sleeve-tee", "1bbc1c0a-8e7f-43b6-bf16-aca9210cdb21.webp"),
+    ('Embroidered Dad Hat', "$24", "troop-143-embroidered-dad-hat", "94ebcfec-9b25-421d-9c3b-7f4cf6f7271c.webp"),
+    ('Embroidered Beanie', "$24", "troop-143-embroidered-beanie", "0e2d419a-4f27-4057-bd07-33df62b0689b.webp"),
+    ('Eagle Tote Bag', "$24", "troop-143-eagle-tote-bag", "b7c24788-75b9-4bf4-869b-790028db0d05.webp"),
+    ('World Tour Drawstring Bag', "$22", "troop-143-world-tour-to-eagle-drawstring-bag", "36a10142-2d70-480c-b5b0-26122c49f5bc.webp"),
+    ('Eagle Laptop Sleeve', "$32", "troop-143-eagle-laptop-sleeve", "b91940c3-1384-441b-b5c9-f7928311d79d.webp"),
+    ('Eagle Water Bottle', "$22", "troop-143-eagle-water-bottle", "c9ff66a8-b5fa-4346-9b0c-d33f16705215.webp"),
+    ('Logo Sticker', "$6", "troop-143-logo-sticker", "89adbef0-57fe-4a67-a5fc-e057c8c25d71.webp"),
+]
+swag = "".join(f'<a class="swag-item gear reveal" href="{SHOP + slug}" target="_blank" rel="noopener">'
+                f'<img src="{IMG + pic}" alt="Troop 143 {html.escape(n)}" width="768" height="1024" loading="lazy">'
+                f'<h3>{html.escape(n)}</h3><p class="gear-price">{p}</p></a>' for n, p, slug, pic in gear)
 _, cb_slug, cb_front, cb_back = class_b[0]
-page("/swag", "SWAG", desc="Order the Troop 143 Class B shirt with your patrol symbol, plus troop gear.", body=f'''
+page("/swag", "SWAG", desc="Order the Troop 143 Class B shirt with your patrol symbol, plus hoodies, hats, bags and more troop gear.", body=f'''
 <div class="wrap page-head"><h1 class="tag-title">Troop 143 Swag</h1></div>
 <section class="wrap" style="padding-bottom:3rem">
   <div class="swag-note reveal">
@@ -356,7 +369,8 @@ page("/swag", "SWAG", desc="Order the Troop 143 Class B shirt with your patrol s
       <p class="classb-small">Opens our Fourthwall shop, where you choose the size and check out. Every purchase supports Troop 143.</p>
     </div>
   </div>
-  <h2 class="swag-more">More Troop Gear Coming Soon</h2>
+  <h2 class="swag-more">More Troop Gear</h2>
+  <p class="swag-sub">Tap any item to pick a size or color and order from our Fourthwall shop.</p>
   <div class="swag-grid">{swag}</div>
 </section>
 <script>
